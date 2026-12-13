@@ -23,7 +23,6 @@ import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import LoadingDots from '@/components/ui/loadingdots';
 import downloadQrCode from '@/utils/downloadQrCode';
 import { PromptSuggestion } from '@/components/PromptSuggestion';
-import { useRouter } from 'next/navigation';
 import { toast, Toaster } from 'react-hot-toast';
 
 const promptSuggestions = [
@@ -53,12 +52,10 @@ const Body = ({
   modelLatency?: number;
   id?: string;
 }) => {
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<Error | null>(null);
+  const [isLoading] = useState(false);
+  const [error] = useState<Error | null>(null);
   const [response, setResponse] = useState<QrGenerateResponse | null>(null);
   const [submittedURL, setSubmittedURL] = useState<string | null>(null);
-
-  const router = useRouter();
 
   const form = useForm<GenerateFormValues>({
     resolver: zodResolver(generateFormSchema),
