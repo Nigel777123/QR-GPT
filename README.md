@@ -1,53 +1,71 @@
-<a href="https://qrGPT.io">
-  <img alt="QrGPT – Generate beautiful AI QR Codes in seconds." src="/public/og-image.png">
-  <h1 align="center">qrGPT</h1>
-</a>
+# QR-GPT — AI QR Code Generator
 
-<p align="center">
-  Generate beautiful AI QR Codes in seconds. Powered by Vercel and Replicate.
-</p>
+A Next.js web application for generating stylized, scannable AI QR codes from a URL and text prompt, powered by **Next.js App Router**, **Replicate**, **Vercel Blob**, and **Vercel KV**.
 
-<p align="center">
-  <a href="https://codeium.com?repo_name=nutlope%2Fqrgpt">
-    <img src="https://codeium.com/badges/main" alt="Codium" />
-  </a>
-</p>
+## Features
 
-<p align="center">
-  <a href="#tech-stack"><strong>Tech Stack</strong></a> ·
-  <a href="#deploy-your-own"><strong>Deploy Your Own</strong></a> ·
-  <a href="#authors"><strong>Authors</strong></a> ·
-  <a href="#credits"><strong>Credits</strong></a>
-</p>
-<br/>
+- **AI-Styled QR Generation UI:** Enter any destination URL and visual prompt (or pick from built-in prompt suggestions) with Zod + React Hook Form validation.
+- **Shareable Result Pages (`/start/[id]`):** View, download, and share generated QR codes with latency telemetry.
+- **Replicate & Vercel Storage Integration:** Configured for Replicate ControlNet QR generation, Vercel Blob image persistence, and Vercel KV caching/rate limiting.
+- **Modern UI:** Built with Tailwind CSS, Radix UI primitives, Shadcn UI components, and Lucide icons.
 
 ## Tech Stack
 
-- Next.js [App Router](https://nextjs.org/docs/app)
-- [Replicate](https://replicate.com/) for the AI model
-- [Vercel Blob](https://vercel.com/storage/blob) for image storage
-- [Vercel KV](https://vercel.com/storage/kv) for redis storage and rate limiting
-- [Shadcn UI](https://ui.shadcn.com/) for the component library
+- **Framework:** [Next.js](https://nextjs.org/) (App Router) + [TypeScript](https://www.typescriptlang.org/)
+- **Styling & UI:** [Tailwind CSS](https://tailwindcss.com/), [Radix UI](https://www.radix-ui.com/), [Shadcn UI](https://ui.shadcn.com/), [Lucide React](https://lucide.dev/)
+- **Forms & Validation:** React Hook Form + Zod
+- **AI & Storage:** [Replicate](https://replicate.com/), [Vercel Blob](https://vercel.com/storage/blob), [Vercel KV](https://vercel.com/storage/kv) + Upstash Ratelimit
 
-## Deploy Your Own
+## Quick Start
 
-You can deploy this template to Vercel with the button below:
+### Prerequisites
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.fyi/qrGPT)
+- Node.js 18+ and npm
+- Accounts/keys for [Replicate](https://replicate.com/), [Vercel Blob](https://vercel.com/docs/storage/vercel-blob/quickstart), and [Vercel KV](https://vercel.com/docs/storage/vercel-kv/quickstart)
 
-Note that you'll need to:
+### 1. Clone & Install
 
-- Set up [Replicate](https://replicate.com)
-- Set up [Vercel KV](https://vercel.com/docs/storage/vercel-kv/quickstart)
-- Set up [Vercel Blob](https://vercel.com/docs/storage/vercel-blob/quickstart)
+```bash
+git clone https://github.com/Nigel777123/QR-GPT.git
+cd QR-GPT
+npm install
+```
 
-## Authors
+### 2. Configure Environment Variables
 
-- Hassan El Mghari ([@nutlope](https://twitter.com/nutlope))
-- Kevin Hou ([@kevinhou22](https://twitter.com/kevinhou22))
+Copy `.example.env` to `.env.local` and fill in your credentials:
 
-## Credits
+```bash
+cp .example.env .env.local
+```
 
-- [Codeium](https://codeium.com?repo_name=nutlope%2Fqrgpt) and [v0](https://v0.dev/) for quick prototyping and AI autocomplete
-- [Spirals](https://spirals.vercel.app/) for great code patterns and some code (ty Steven)
-- [Lim Zi Yang](https://github.com/ZYLIM0702) for the original AI model
+| Variable | Description |
+| :--- | :--- |
+| `REPLICATE_API_KEY` | Replicate API token for QR ControlNet inference |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob storage read/write token |
+| `KV_URL` | Vercel KV Redis connection URL |
+| `KV_REST_API_URL` | Vercel KV REST endpoint URL |
+| `KV_REST_API_TOKEN` | Vercel KV REST write token |
+| `KV_REST_API_READ_ONLY_TOKEN` | Vercel KV REST read-only token |
+
+### 3. Run Locally
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Available Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Build the production application |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint via `next lint` |
+| `npm run format` | Format files with Prettier |
+
+## Credits & Attribution
+
+Based on the open-source [qrGPT](https://github.com/Nutlope/qrGPT) project by Hassan El Mghari (`@nutlope`) and Kevin Hou (`@kevinhou22`), using the QR ControlNet model by [Lim Zi Yang](https://github.com/ZYLIM0702).
